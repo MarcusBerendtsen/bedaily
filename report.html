@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a clip · BeDaily</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">BeDaily</a> <a href="report.html">Report a clip</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></nav>
+<main>
+<h1>Report a clip</h1>
+
+<p>For anyone, with or without the app. The button opens an email with your answers in it, which you then send. A person reads every report, usually within 24 hours, and tells you what we decided.</p>
+<p>If someone is in danger right now, call the police first. In the EU, the number is 112.</p>
+<form id="report">
+<label>What is it about?
+<select name="kind" required><option value="">Choose</option><option>I am in a clip and didn’t agree to it</option><option>My child is in a clip</option><option>Something illegal</option><option>Harassment or threats</option><option>My music, photo or video was used</option><option>Something else</option></select></label>
+<label>Where is it? Give the person’s name in BeDaily, the challenge, the date and what the clip shows.
+<textarea name="where" rows="4" required></textarea></label>
+<label>What is wrong with it? If you think it’s illegal, say why.
+<textarea name="why" rows="4" required></textarea></label>
+<label>Your name. You can leave this out if the report is about sexual abuse of a child.
+<input name="name" autocomplete="name"></label>
+<label class="tick"><input type="checkbox" required> What I’ve written is true as far as I know.</label>
+<button>Write the email</button>
+</form>
+<p>If nothing opens, write to <a href="mailto:bedailyapp@gmail.com">bedailyapp@gmail.com</a> with the same answers. Please don’t attach images of abuse.</p>
+<script>
+document.getElementById('report').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const answers = new FormData(event.target);
+  const body = [
+    'About: ' + answers.get('kind'),
+    'Where: ' + answers.get('where'),
+    'What is wrong: ' + answers.get('why'),
+    'Name: ' + (answers.get('name') || 'not given'),
+    'I confirm this is true as far as I know.',
+  ].join('\n\n');
+  location.href = 'mailto:bedailyapp@gmail.com?subject=' + encodeURIComponent('BeDaily report') + '&body=' + encodeURIComponent(body);
+});
+</script>
+</main>
+<footer>Marcus Berendtsen, Denmark · <a href="mailto:bedailyapp@gmail.com">bedailyapp@gmail.com</a></footer>
+</body>
+</html>

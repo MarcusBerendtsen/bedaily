@@ -1,0 +1,15 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #100B14; color: #F6F0F3; font: 17px/1.6 ui-rounded, -apple-system, system-ui, sans-serif; }
+nav, main, footer { max-width: 680px; margin: 0 auto; padding: 24px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+nav a:first-child { font-weight: 800; margin-right: auto; }
+a { color: inherit; }
+h1 { font-size: 40px; line-height: 1.1; letter-spacing: -1px; margin: 16px 0 20px; }
+h2 { font-size: 19px; margin: 32px 0 4px; }
+p { margin: 0 0 12px; color: #C9C0CD; }
+footer { color: #A79DAE; font-size: 14px; overflow-wrap: anywhere; }
+label { display: block; margin: 20px 0; }
+input, select, textarea { display: block; width: 100%; margin-top: 8px; padding: 12px; font: inherit; color: inherit; background: #1B1420; border: 1px solid #5F5568; border-radius: 14px; }
+.tick input { display: inline-block; width: auto; margin: 0 8px 0 0; }
+button { font: inherit; font-weight: 800; padding: 14px 28px; border: 0; border-radius: 999px; background: #FFC93C; color: #100B14; }
